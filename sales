@@ -1,0 +1,37 @@
+TOTAL SALES
+SELECT ROUND(SUM(Sales),2) AS Total_Sales
+FROM Orders;
+
+TOP 10 PRODUCTS FROM REVENUE 
+SELECT p.Product_Name,
+       SUM(o.Sales) AS Revenue
+FROM Orders o
+JOIN Products p
+ON o.Product_ID = p.Product_ID
+GROUP BY p.Product_Name
+ORDER BY Revenue DESC
+LIMIT 10;
+
+SALES BY REGION
+SELECT Region,
+       SUM(Sales) AS Total_Sales
+FROM Orders
+GROUP BY Region
+ORDER BY Total_Sales DESC;
+
+MONTHLY SALES TREND
+SELECT MONTH(Order_Date) AS Month,
+       SUM(Sales) AS Revenue
+FROM Orders
+GROUP BY MONTH(Order_Date)
+ORDER BY Month;
+
+TOP CUSTOMERS
+SELECT c.Customer_Name,
+       SUM(o.Sales) AS Total_Purchase
+FROM Orders o
+JOIN Customers c
+ON o.Customer_ID = c.Customer_ID
+GROUP BY c.Customer_Name
+ORDER BY Total_Purchase DESC
+LIMIT 10;
